@@ -615,6 +615,19 @@ h2{font-weight:300;font-size:clamp(34px,4.4vw,56px);line-height:1.05;letter-spac
   .corner-action i { transition: left .85s ease-in-out; }
   .corner-action:is(:hover,:focus-visible) i { left: 125%; }
 }
+#f[aria-busy="true"] .corner-action { cursor: progress; }
+#f[aria-busy="true"] .corner-action i { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  #f[aria-busy="true"] .corner-action span {
+    display: inline-flex; align-items: center; gap: .6em;
+  }
+  #f[aria-busy="true"] .corner-action span::before {
+    content: ""; width: .9em; height: .9em; box-sizing: border-box;
+    border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%;
+    animation: inquiry-spin .8s linear infinite;
+  }
+}
+@keyframes inquiry-spin { to { transform: rotate(1turn); } }
 .custom-cursor { display: none; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   html.cursor-ready, html.cursor-ready * { cursor: none !important; }
