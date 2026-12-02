@@ -24,7 +24,7 @@
     try {
       const data = Object.fromEntries(new FormData(form));
       data._url = location.href.split('#')[0];
-      const response = await fetch('https://formsubmit.co/ajax/webysrilanka@gmail.com', {
+      const response = await fetch('https://formsubmit.co/ajax/admin@weby.lk', {
         method: 'POST', body: JSON.stringify(data),
         headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, signal: controller.signal
       });
@@ -38,9 +38,9 @@
       success.focus({preventScroll: true});
     } catch (error) {
       feedback.textContent = error.name === 'AbortError'
-        ? 'Confirmation is taking too long. Your inquiry may have arrived. Please try again later or email webysrilanka@gmail.com.'
+        ? 'Confirmation is taking too long. Your inquiry may have arrived. Please try again later or email admin@weby.lk.'
         : error instanceof TypeError
-          ? 'Unable to reach the email service. Check your connection or email webysrilanka@gmail.com.'
+          ? 'Unable to reach the email service. Check your connection or email admin@weby.lk.'
           : error instanceof SyntaxError
             ? 'The email service returned an unexpected response. Please try again later.'
             : error.message;

@@ -6,6 +6,8 @@
   const ring = document.createElement('div');
   ring.className = 'custom-cursor cursor-ring';
   ring.innerHTML = '<span>DRAG</span>';
+  const label = ring.querySelector('span');
+  const faqLabel = row => row.parentElement.classList.contains('is-open') ? 'CLOSE' : 'OPEN';
   dot.setAttribute('aria-hidden', 'true');
   ring.setAttribute('aria-hidden', 'true');
   document.body.append(dot, ring);
@@ -40,12 +42,19 @@
     }
     dot.style.transform = 'translate3d(' + (x - 2.5) + 'px,' + (y - 2.5) + 'px,0)';
     const target = event.target;
+    const faqRow = target.closest('.faq-item summary');
+    ring.classList.toggle('faq', Boolean(faqRow));
+    if (faqRow) label.textContent = faqLabel(faqRow); else if (label.textContent !== 'DRAG') label.textContent = 'DRAG';
     ring.classList.toggle('drag', Boolean(target.closest('#preview-drum')));
     ring.classList.toggle('field', Boolean(target.closest('input, textarea, [contenteditable="true"]')));
     ring.classList.toggle('link', Boolean(target.closest('a, button, select, [role="button"]')));
     if (!frame) { lastTime = 0; frame = requestAnimationFrame(render); }
   }, {passive: true});
   document.addEventListener('pointerdown', () => { if (active) ring.classList.add('pressed'); });
+  document.addEventListener('click', event => {
+    const row = event.target.closest('.faq-item summary');
+    if (row && active) requestAnimationFrame(() => { label.textContent = faqLabel(row); });
+  });
   document.addEventListener('pointerup', () => ring.classList.remove('pressed'));
   document.addEventListener('pointercancel', hide);
   document.addEventListener('pointerout', event => { if (!event.relatedTarget) hide(); });

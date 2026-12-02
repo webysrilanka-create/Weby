@@ -12,6 +12,6 @@ In the repository Settings → Pages, select Deploy from a branch, then your mai
 
 No build command or installation is required. All asset paths are relative, so a repository subdirectory URL works too.
 
-Keep the assets folder together with index.html. The original design, image resolution, and animation timing are preserved. Images are extracted unchanged from the original site, with duplicates stored only once.
+Keep the assets folder together with index.html. Explore loads previews independently. The laptop uses a shared first-frame image and two WebP files per animated scene.
 
-The inquiry form uses FormSubmit to deliver to webysrilanka@gmail.com. It needs an internet connection and the existing FormSubmit activation. Google Fonts also needs an internet connection. This package does not contain email credentials or a backend server. Test inquiries on the published HTTPS website, not by double-clicking the HTML file.
+The inquiry form uses FormSubmit to deliver to admin@weby.lk. It needs an internet connection and the existing FormSubmit activation. Google Fonts also needs an internet connection. This package does not contain email credentials or a backend server. Test inquiries on the published HTTPS website, not by double-clicking the HTML file.
